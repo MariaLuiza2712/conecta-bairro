@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= negocio.nome %> | Conecta Bairro</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a href="/" class="marca">Conecta Bairro</a>
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Catálogo</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina-detalhes">
+
+        <a href="/negocios" class="voltar-pagina">← Voltar para os negócios</a>
+
+        <section class="capa-negocio">
+            <span class="etiqueta-detalhes">NEGÓCIO LOCAL</span>
+            <h1><%= negocio.nome %></h1>
+            <span class="categoria-detalhes"><%= negocio.categoria %></span>
+            <p class="descricao-destaque"><%= negocio.descricao %></p>
+
+            <a href="https://wa.me/55<%= negocio.whatsapp.replace(/\D/g, '') %>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="botao-whatsapp">
+                Conversar pelo WhatsApp
+            </a>
+        </section>
+
+        <section class="secao-detalhes">
+            <div class="cabecalho-detalhes">
+                <span class="etiqueta-detalhes">CONHEÇA O EMPREENDIMENTO</span>
+                <h2>Informações do negócio</h2>
+                <p>Veja como encontrar e entrar em contato com este empreendimento.</p>
+            </div>
+
+            <div class="grade-detalhes">
+
+                <article class="informacao-detalhes">
+                    <span>Endereço</span>
+                    <strong><%= negocio.rua %>, <%= negocio.numero %></strong>
+                    <% if (negocio.complemento) { %>
+                        <p><%= negocio.complemento %></p>
+                    <% } %>
+                </article>
+
+                <article class="informacao-detalhes">
+                    <span>Bairro</span>
+                    <strong><%= negocio.bairro %></strong>
+                    <p>Campinas - SP</p>
+                </article>
+
+                <article class="informacao-detalhes">
+                    <span>CEP</span>
+                    <strong><%= negocio.cep %></strong>
+                </article>
+
+                <% if (negocio.telefone) { %>
+                    <article class="informacao-detalhes">
+                        <span>Telefone</span>
+                        <strong><%= negocio.telefone %></strong>
+                    </article>
+                <% } %>
+
+                <% if (negocio.email_publico) { %>
+                    <article class="informacao-detalhes">
+                        <span>E-mail</span>
+                        <strong><%= negocio.email_publico %></strong>
+                    </article>
+                <% } %>
+
+                <article class="informacao-detalhes">
+                    <span>WhatsApp</span>
+                    <strong><%= negocio.whatsapp %></strong>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="secao-detalhes">
+            <div class="cabecalho-detalhes">
+                <span class="etiqueta-detalhes">O QUE ESTE NEGÓCIO OFERECE</span>
+                <h2>Produtos</h2>
+                <p>Conheça os produtos disponíveis neste empreendimento.</p>
+            </div>
+
+            <% const produtos = itens.filter(item => item.tipo === 'produto'); %>
+
+            <% if (produtos.length > 0) { %>
+
+                <div class="grade-produtos">
+                    <% produtos.forEach((item) => { %>
+                        <article class="cartao-produto">
+                            <span class="tipo-item">PRODUTO</span>
+                            <h3><%= item.nome %></h3>
+                            <p><%= item.descricao %></p>
+
+                            <strong class="preco-detalhe">
+                                <%= item.preco !== null ? 'R$ ' + Number(item.preco).toFixed(2).replace('.', ',') : 'Consulte o preço' %>
+                            </strong>
+                        </article>
+                    <% }); %>
+                </div>
+
+            <% } else { %>
+                <div class="mensagem-vazia">
+                    <p>Nenhum produto cadastrado no momento.</p>
+                </div>
+            <% } %>
+        </section>
+
+        <section class="secao-detalhes">
+            <div class="cabecalho-detalhes">
+                <span class="etiqueta-detalhes">ATENDIMENTO</span>
+                <h2>Serviços</h2>
+                <p>Confira os serviços oferecidos pelo empreendimento.</p>
+            </div>
+
+            <% const servicos = itens.filter(item => item.tipo === 'servico'); %>
+
+            <% if (servicos.length > 0) { %>
+
+                <div class="grade-produtos">
+                    <% servicos.forEach((item) => { %>
+                        <article class="cartao-produto">
+                            <span class="tipo-item">SERVIÇO</span>
+                            <h3><%= item.nome %></h3>
+                            <p><%= item.descricao %></p>
+
+                            <strong class="preco-detalhe">
+                                <%= item.preco !== null ? 'R$ ' + Number(item.preco).toFixed(2).replace('.', ',') : 'Consulte o preço' %>
+                            </strong>
+                        </article>
+                    <% }); %>
+                </div>
+
+            <% } else { %>
+                <div class="mensagem-vazia">
+                    <p>Nenhum serviço cadastrado no momento.</p>
+                </div>
+            <% } %>
+        </section>
+
+        <section class="convite-contato">
+            <h2>Gostou deste negócio?</h2>
+            <p>Entre em contato diretamente com o empreendedor pelo WhatsApp.</p>
+
+            <a href="https://wa.me/55<%= negocio.whatsapp.replace(/\D/g, '') %>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="botao-whatsapp">
+                Falar com o empreendedor
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Conecta Bairro - Valorizando os pequenos negócios locais.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar produto ou serviço | Conecta Bairro</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="container">
+            <a href="/" class="logo">Conecta Bairro</a>
+
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Negócios</a>
+                <a href="/dashboard">Minha dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina-formulario">
+
+        <a href="/dashboard" class="voltar-pagina">← Voltar para dashboard</a>
+
+        <section class="introducao-formulario">
+            <h1>Editar produto ou serviço</h1>
+            <p>Atualize as informações do seu produto ou serviço.</p>
+        </section>
+
+        <form action="/produtos-servicos/<%= item.id %>/editar"
+              method="POST"
+              class="formulario-edicao">
+
+            <section class="grupo-formulario">
+
+                <div class="titulo-grupo">
+                    <h2>Informações do anúncio</h2>
+                    <p>Altere os dados que serão exibidos na página do seu negócio.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="nome">Nome</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        value="<%= item.nome %>"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        rows="4"
+                        required
+                    ><%= item.descricao %></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="preco">Preço (R$)</label>
+                    <input
+                        type="text"
+                        id="preco"
+                        name="preco"
+                        placeholder="Ex: 35,00"
+                        value="<%= item.preco !== null ? Number(item.preco).toFixed(2).replace('.', ',') : '' %>"
+                    >
+                    <small>Você pode informar o preço usando vírgula.</small>
+                </div>
+
+                <div class="campo">
+                    <label for="tipo">Tipo</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="produto" <%= item.tipo === 'produto' ? 'selected' : '' %>>
+                            Produto
+                        </option>
+
+                        <option value="servico" <%= item.tipo === 'servico' ? 'selected' : '' %>>
+                            Serviço
+                        </option>
+                    </select>
+                </div>
+
+            </section>
+
+            <div class="acoes-formulario">
+                <a href="/dashboard" class="botao-secundario">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="botao-principal">
+                    Salvar alterações
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer class="rodape">
+        <p>© 2026 Conecta Bairro. Valorizando os pequenos negócios.</p>
+    </footer>
+
+</body>
+</html>

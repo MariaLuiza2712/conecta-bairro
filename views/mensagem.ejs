@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Conecta Bairro</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+
+<body class="pagina-autenticacao">
+
+    <header class="topo">
+        <div class="container">
+            <a href="/" class="logo">Conecta Bairro</a>
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Negócios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="area-autenticacao">
+        <section class="cartao-autenticacao mensagem-sistema">
+
+            <div class="icone-mensagem <%= tipo %>">
+                <%= tipo === 'sucesso' ? '✓' : '!' %>
+            </div>
+
+            <div class="cabecalho-autenticacao">
+                <h1><%= titulo %></h1>
+                <p><%= mensagem %></p>
+            </div>
+
+            <div class="acoes-mensagem">
+                <a href="<%= link %>" class="botao-principal"><%= textoLink %></a>
+
+                <% if (typeof linkSecundario !== 'undefined' && linkSecundario) { %>
+                    <a href="<%= linkSecundario %>" class="link-voltar">
+                        <%= textoLinkSecundario %>
+                    </a>
+                <% } %>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>© 2026 Conecta Bairro. Valorizando os pequenos negócios.</p>
+    </footer>
+
+</body>
+</html>

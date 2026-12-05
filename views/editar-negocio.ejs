@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar negócio | Conecta Bairro</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a href="/" class="marca">Conecta Bairro</a>
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Catálogo</a>
+                <a href="/dashboard">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina-formulario">
+
+        <a href="/dashboard" class="voltar-pagina">← Voltar para dashboard</a>
+
+        <section class="introducao-formulario">
+            <span class="etiqueta">ÁREA DO EMPREENDEDOR</span>
+            <h1>Editar meu negócio</h1>
+            <p>Atualize as informações do seu empreendimento para que os moradores encontrem seus produtos e serviços.</p>
+        </section>
+
+        <form action="/editar-negocio" method="POST" class="formulario-edicao">
+
+            <section class="grupo-formulario">
+                <div class="titulo-grupo">
+                    <h2>Informações do negócio</h2>
+                    <p>Conte um pouco sobre seu empreendimento.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="nome">Nome do negócio</label>
+                    <input type="text" id="nome" name="nome"
+                        value="<%= negocio.nome %>" required>
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" required><%= negocio.descricao %></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+
+                        <% (typeof categorias !== 'undefined' ? categorias : []).forEach(categoria => { %>
+                            <option value="<%= categoria.nome %>"
+                                <%= negocio.categoria === categoria.nome ? 'selected' : '' %>>
+                                <%= categoria.nome %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="campo" id="campo-categoria-outros" style="display: none;">
+                    <label for="categoria_outros">Qual é a categoria do seu negócio?</label>
+                    <input type="text" id="categoria_outros" name="categoria_outros"
+                        value="<%= negocio.categoria_outros || '' %>">
+                </div>
+            </section>
+
+            <section class="grupo-formulario">
+                <div class="titulo-grupo">
+                    <h2>Informações de contato</h2>
+                    <p>Como os clientes podem falar com você?</p>
+                </div>
+
+                <div class="campo">
+                    <label for="whatsapp">WhatsApp</label>
+                    <input type="text" id="whatsapp" name="whatsapp"
+                        value="<%= negocio.whatsapp %>" required>
+                </div>
+
+                <div class="campos-duplos">
+                    <div class="campo">
+                        <label for="telefone">Telefone (opcional)</label>
+                        <input type="text" id="telefone" name="telefone"
+                            value="<%= negocio.telefone || '' %>">
+                    </div>
+
+                    <div class="campo">
+                        <label for="email_publico">E-mail público (opcional)</label>
+                        <input type="email" id="email_publico" name="email_publico"
+                            value="<%= negocio.email_publico || '' %>">
+                    </div>
+                </div>
+            </section>
+
+            <section class="grupo-formulario">
+                <div class="titulo-grupo">
+                    <h2>Endereço do negócio</h2>
+                    <p>Informe onde os clientes podem encontrar seu empreendimento.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="cep">CEP</label>
+                    <input type="text" id="cep" name="cep"
+                        value="<%= negocio.cep %>" required>
+                </div>
+
+                <div class="campo">
+                    <label for="rua">Rua</label>
+                    <input type="text" id="rua" name="rua"
+                        value="<%= negocio.rua %>" required>
+                </div>
+
+                <div class="campos-duplos">
+                    <div class="campo">
+                        <label for="numero">Número</label>
+                        <input type="text" id="numero" name="numero"
+                            value="<%= negocio.numero %>" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="complemento">Complemento (opcional)</label>
+                        <input type="text" id="complemento" name="complemento"
+                            value="<%= negocio.complemento || '' %>">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="bairro">Bairro</label>
+                    <input type="text" id="bairro" name="bairro"
+                        value="<%= negocio.bairro %>" required>
+                </div>
+
+                <div class="campo">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" value="Campinas - SP" disabled>
+                </div>
+            </section>
+
+            <div class="acoes-formulario">
+                <a href="/dashboard" class="botao-secundario">Cancelar</a>
+                <button type="submit" class="botao-principal">Salvar alterações</button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Conecta Bairro - Valorizando os pequenos negócios locais.</p>
+    </footer>
+
+    <script>
+        const categoria = document.getElementById('categoria');
+        const campoOutros = document.getElementById('campo-categoria-outros');
+        const inputOutros = document.getElementById('categoria_outros');
+
+        function atualizarCampoOutros() {
+            const mostrar = categoria.value === 'Outros';
+
+            campoOutros.style.display = mostrar ? 'flex' : 'none';
+            inputOutros.required = mostrar;
+
+            if (!mostrar) {
+                inputOutros.value = '';
+            }
+        }
+
+        categoria.addEventListener('change', atualizarCampoOutros);
+
+        // Verifica a categoria assim que a página é carregada.
+        atualizarCampoOutros();
+    </script>
+
+</body>
+</html>

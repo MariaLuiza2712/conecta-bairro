@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Bairro | Pequenos negócios de Campinas</title>
+
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+
+<body class="pagina-inicio">
+
+    <header class="topo">
+        <div class="container">
+            <a href="/" class="logo">Conecta Bairro</a>
+
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Negócios</a>
+
+                <% if (usuario) { %>
+                    <a href="/dashboard">Minha dashboard</a>
+                    <a href="/logout">Sair</a>
+                <% } else { %>
+                    <a href="/login">Entrar</a>
+                    <a href="/cadastro-empreendedor">Cadastrar</a>
+                <% } %>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="destaque-inicio">
+            <div class="conteudo-destaque">
+                <span class="etiqueta-inicio">
+                    Comércio local de Campinas
+                </span>
+
+                <h1>
+                    Conheça os pequenos negócios da sua região!
+                </h1>
+
+                <p>
+                    Descubra empreendedores de Campinas, conheça
+                    seus produtos e serviços e valorize quem faz
+                    a economia local acontecer.
+                </p>
+
+                <div class="botoes-inicio">
+                    <a href="/negocios" class="botao-inicio principal">
+                        Explorar negócios
+                    </a>
+
+                    <% if (!usuario) { %>
+                        <a href="/cadastro-empreendedor" class="botao-inicio secundario">
+                            Divulgar meu negócio
+                        </a>
+                    <% } else { %>
+                        <a href="/dashboard" class="botao-inicio secundario">
+                            Minha dashboard
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao-inicio">
+            <div class="titulo-secao-inicio">
+                <span>Descubra</span>
+                <h2>Como funciona?</h2>
+                <p>
+                    O Conecta Bairro aproxima moradores e pequenos
+                    empreendedores de Campinas.
+                </p>
+            </div>
+
+            <div class="cartoes-inicio">
+
+                <article class="cartao-inicio">
+                    <div class="icone-inicio">01</div>
+                    <h3>Explore negócios</h3>
+                    <p>
+                        Encontre pequenos negócios e descubra
+                        opções oferecidas por empreendedores locais.
+                    </p>
+                </article>
+
+                <article class="cartao-inicio">
+                    <div class="icone-inicio">02</div>
+                    <h3>Conheça produtos e serviços</h3>
+                    <p>
+                        Consulte informações, preços e detalhes
+                        dos empreendimentos cadastrados.
+                    </p>
+                </article>
+
+                <article class="cartao-inicio">
+                    <div class="icone-inicio">03</div>
+                    <h3>Valorize o comércio local</h3>
+                    <p>
+                        Entre em contato diretamente com os
+                        empreendedores pelo WhatsApp.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="convite-inicio">
+            <div>
+                <span>Faça parte dessa comunidade</span>
+                <h2>Seu negócio merece ser conhecido!</h2>
+                <p>
+                    Apresente seus produtos e serviços e ajude
+                    a fortalecer os pequenos negócios de Campinas.
+                </p>
+            </div>
+
+            <a href="/cadastro-empreendedor" class="botao-inicio convite">
+                Cadastre seu negócio
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>
+            Conecta Bairro — Valorizando os pequenos negócios de Campinas.
+        </p>
+    </footer>
+
+</body>
+</html>

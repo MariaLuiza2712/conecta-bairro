@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Conecta Bairro</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+
+<body class="pagina-autenticacao">
+
+    <header class="topo">
+        <div class="container">
+            <a href="/" class="logo">Conecta Bairro</a>
+
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Negócios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="area-autenticacao">
+
+        <section class="cartao-autenticacao">
+
+            <div class="cabecalho-autenticacao">
+                <span>Bem-vindo de volta</span>
+                <h1>Entrar no Conecta Bairro</h1>
+
+                <div
+                    id="mensagem-erro"
+                    class="mensagem-erro"
+                    role="alert"
+                    aria-live="polite"
+                    style="display: none;"
+                ></div>
+
+                <p>Acesse sua conta e gerencie seu negócio.</p>
+            </div>
+
+            <form action="/login" method="POST" class="formulario-autenticacao">
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao-autenticacao">
+                    Entrar
+                </button>
+
+            </form>
+
+            <div class="rodape-autenticacao">
+                <p>
+                    Ainda não tem conta?
+                    <a href="/cadastro-empreendedor">Cadastre-se</a>
+                </p>
+
+                <a href="/" class="link-voltar">Voltar para o início</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>© 2026 Conecta Bairro. Valorizando os pequenos negócios.</p>
+    </footer>
+
+    <script>
+        const parametros = new URLSearchParams(window.location.search);
+        const erro = parametros.get('erro');
+        const mensagemErro = document.getElementById('mensagem-erro');
+
+        if (erro === 'credenciais') {
+            mensagemErro.textContent =
+                'E-mail ou senha incorretos. Verifique seus dados e tente novamente.';
+
+            mensagemErro.style.display = 'block';
+
+        } else if (erro === 'servidor') {
+            mensagemErro.textContent =
+                'Ocorreu um problema ao tentar entrar. Tente novamente mais tarde.';
+
+            mensagemErro.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

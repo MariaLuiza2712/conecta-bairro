@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Dashboard | Conecta Bairro</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a href="/" class="marca">Conecta Bairro</a>
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Catálogo</a>
+                <a href="/logout">Sair da conta</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="painel">
+
+        <section class="boas-vindas">
+            <span class="etiqueta">ÁREA DO EMPREENDEDOR</span>
+            <h1>Bem-vindo à sua dashboard!</h1>
+            <p>Gerencie seu negócio, seus produtos e seus serviços em um só lugar.</p>
+        </section>
+
+        <section class="secao-painel">
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">SEU EMPREENDIMENTO</span>
+                    <h2>Dados do meu negócio</h2>
+                </div>
+                <a href="/editar-negocio" class="botao-secundario">Editar negócio</a>
+            </div>
+
+            <div class="cartao-painel">
+                <h3><%= negocio.nome %></h3>
+                <p class="descricao-painel"><%= negocio.descricao %></p>
+
+                <div class="grade-informacoes">
+                    <div class="informacao">
+                        <span>Categoria</span>
+                        <strong><%= negocio.categoria %></strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>WhatsApp</span>
+                        <strong><%= negocio.whatsapp %></strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>Telefone</span>
+                        <strong><%= negocio.telefone || 'Não informado' %></strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>E-mail público</span>
+                        <strong><%= negocio.email_publico || 'Não informado' %></strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>CEP</span>
+                        <strong><%= negocio.cep %></strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>Rua</span>
+                        <strong><%= negocio.rua %>, <%= negocio.numero %></strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>Bairro</span>
+                        <strong><%= negocio.bairro %></strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao-painel">
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">SEU CATÁLOGO</span>
+                    <h2>Produtos e serviços</h2>
+                    <p>Adicione e organize o que seu negócio oferece.</p>
+                </div>
+            </div>
+
+            <div class="cartao-painel">
+                <h3>Cadastrar novo item</h3>
+
+                <form action="/produtos-servicos" method="POST" class="formulario-painel">
+
+                    <div class="campo">
+                        <label>Nome</label>
+                        <input type="text" name="nome" placeholder="Nome do produto ou serviço" required>
+                    </div>
+
+                    <div class="campo">
+                        <label>Descrição</label>
+                        <textarea name="descricao" placeholder="Descreva o item" required></textarea>
+                    </div>
+
+                    <div class="campos-duplos">
+                        <div class="campo">
+                            <label>Preço</label>
+                            <input type="text" name="preco" placeholder="Ex: 35,00">
+                        </div>
+
+                        <div class="campo">
+                            <label>Tipo</label>
+                            <select name="tipo" required>
+                                <option value="">Selecione</option>
+                                <option value="produto">Produto</option>
+                                <option value="servico">Serviço</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="botao-principal">Cadastrar item</button>
+                </form>
+            </div>
+
+            <h3 class="subtitulo-painel">Itens cadastrados</h3>
+
+            <% if (itens.length > 0) { %>
+
+                <div class="lista-itens">
+                    <% itens.forEach(function(item) { %>
+                        <article class="cartao-item">
+                            <span class="etiqueta-item">
+                                <%= item.tipo === 'produto' ? 'Produto' : 'Serviço' %>
+                            </span>
+
+                            <h3><%= item.nome %></h3>
+                            <p><%= item.descricao %></p>
+
+                            <p class="preco-item">
+                                <%= item.preco !== null ? 'R$ ' + Number(item.preco).toFixed(2).replace('.', ',') : 'Preço não informado' %>
+                            </p>
+
+                            <div class="acoes-item">
+                                <a href="/produtos-servicos/<%= item.id %>/editar" class="botao-secundario">Editar</a>
+
+                                <form action="/produtos-servicos/<%= item.id %>/excluir" method="POST"
+                                    onsubmit="return confirm('Deseja realmente excluir este item?');">
+                                    <button type="submit" class="botao-excluir">Excluir</button>
+                                </form>
+                            </div>
+                        </article>
+                    <% }); %>
+                </div>
+
+            <% } else { %>
+
+                <div class="mensagem-vazia">
+                    <h3>Nenhum item cadastrado</h3>
+                    <p>Seus produtos e serviços aparecerão aqui quando forem cadastrados.</p>
+                </div>
+
+            <% } %>
+        </section>
+
+        <section class="secao-perigo">
+            <div>
+                <h3>Excluir meu negócio</h3>
+                <p>Essa ação não pode ser desfeita e também poderá afetar os itens cadastrados.</p>
+            </div>
+
+            <form action="/excluir-negocio" method="POST"
+                onsubmit="return confirm('Tem certeza que deseja excluir seu negócio? Essa ação não pode ser desfeita.');">
+                <button type="submit" class="botao-excluir">Excluir negócio</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Conecta Bairro - Valorizando os pequenos negócios locais.</p>
+    </footer>
+
+</body>
+</html>

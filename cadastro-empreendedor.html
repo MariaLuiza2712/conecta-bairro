@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Empreendedor | Conecta Bairro</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+
+<body class="pagina-autenticacao">
+
+    <header class="topo">
+        <div class="container">
+            <a href="/" class="logo">Conecta Bairro</a>
+
+            <nav>
+                <a href="/">Início</a>
+                <a href="/negocios">Negócios</a>
+                <a href="/login">Entrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="area-autenticacao">
+
+        <section class="cartao-autenticacao">
+
+            <div class="cabecalho-autenticacao">
+                <span>Faça parte da comunidade</span>
+                <h1>Cadastre-se</h1>
+                <p>Crie sua conta e divulgue seu negócio em Campinas.</p>
+            </div>
+
+            <form action="/cadastro-empreendedor"
+                  method="POST"
+                  class="formulario-autenticacao">
+
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Mínimo de 8 caracteres"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar_senha">Confirme sua senha</label>
+                    <input
+                        type="password"
+                        id="confirmar_senha"
+                        name="confirmar_senha"
+                        placeholder="Digite sua senha novamente"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao-autenticacao">
+                    Criar minha conta
+                </button>
+
+            </form>
+
+            <div class="rodape-autenticacao">
+                <p>
+                    Já possui uma conta?
+                    <a href="/login">Entrar</a>
+                </p>
+
+                <a href="/" class="link-voltar">Voltar para o início</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>© 2026 Conecta Bairro. Valorizando os pequenos negócios.</p>
+    </footer>
+
+</body>
+</html>
